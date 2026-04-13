@@ -1,0 +1,2278 @@
+DROP TEMPORARY TABLE IF EXISTS validation_results;
+CREATE TEMPORARY TABLE validation_results (
+    table_name        VARCHAR(255),
+    row_count         BIGINT,
+    checksum		  BIGINT,
+    chk_type		  VARCHAR(255),
+    chk_cols		  VARCHAR(255)
+);
+
+-- prodstg_pe
+-- >batch_job_seq
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'batch_job_seq' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.batch_job_seq;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(ID, '#'),
+				IFNULL(my_row_id, '#'),
+				IFNULL(UNIQUE_KEY, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.batch_job_seq
+)
+WHERE vr.table_name = 'batch_job_seq';
+
+-- >batch_step_execution_seq
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'batch_step_execution_seq' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.batch_step_execution_seq;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(ID, '#'),
+				IFNULL(my_row_id, '#'),
+				IFNULL(UNIQUE_KEY, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.batch_step_execution_seq
+)
+WHERE vr.table_name = 'batch_step_execution_seq';
+
+-- >batch_job_execution_seq
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'batch_job_execution_seq' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.batch_job_execution_seq;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(ID, '#'),
+				IFNULL(my_row_id, '#'),
+				IFNULL(UNIQUE_KEY, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.batch_job_execution_seq
+)
+WHERE vr.table_name = 'batch_job_execution_seq';
+
+-- >paf_app
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_app' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_app;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(APP_CODE, '#'),
+				IFNULL(APP_NAME, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(EMAIL, '#'),
+				IFNULL(LAST_UPDATED_TS, '#'),
+				IFNULL(ORG_CODE, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_app
+)
+WHERE vr.table_name = 'paf_app';
+
+-- >paf_org
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_org' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_org;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(EMAIL, '#'),
+				IFNULL(LAST_UPDATED_TS, '#'),
+				IFNULL(ORG_CODE, '#'),
+				IFNULL(ORG_NAME, '#'),
+				IFNULL(PARENT_ORG_CODE, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_org
+)
+WHERE vr.table_name = 'paf_org';
+
+-- >paf_bus_queue_group
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_bus_queue_group' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_bus_queue_group;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(APP_CODE, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(DISPLAY_ORDER, '#'),
+				IFNULL(GROUP_CODE, '#'),
+				IFNULL(GROUP_NAME, '#'),
+				IFNULL(LAST_UPDATED_TS, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_bus_queue_group
+)
+WHERE vr.table_name = 'paf_bus_queue_group';
+
+-- >pe_lang
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'pe_lang' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.pe_lang;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(ID, '#'),
+				IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(LANG_CODE, '#'),
+				IFNULL(LANG_DESC, '#'),
+				IFNULL(LAST_UPDATED_TS, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.pe_lang
+)
+WHERE vr.table_name = 'pe_lang';
+
+-- >pz_rule_set
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'pz_rule_set' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.pz_rule_set;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(RULE_SET_ID, '#'),
+				IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(CHANGELOG, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(DECISION_TABLE, '#'),
+				IFNULL(DRL, '#'),
+				IFNULL(DRL_CHECKSUM, '#'),
+				IFNULL(LAST_UPDATED_TS, '#'),
+				IFNULL(NAME, '#'),
+				IFNULL(VERSION, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.pz_rule_set
+)
+WHERE vr.table_name = 'pz_rule_set';
+
+-- >paf_bus_queue
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_bus_queue' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_bus_queue;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(APP_CODE, '#'),
+				IFNULL(BASE_QUERY, '#'),
+				IFNULL(COUNT_QUERY_EXPR, '#'),
+				IFNULL(COUNT_STRATEGY, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(DISPLAY_ORDER, '#'),
+				IFNULL(LAST_UPDATED_TS, '#'),
+				IFNULL(PAGE_SIZE, '#'),
+				IFNULL(QUEUE_CODE, '#'),
+				IFNULL(QUEUE_DESC, '#'),
+				IFNULL(QUEUE_NAME, '#'),
+				IFNULL(QUEUE_SUB_NAME, '#'),
+				IFNULL(USE_COLS_FROM_QUEUE_CODE, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_bus_queue
+)
+WHERE vr.table_name = 'paf_bus_queue';
+
+-- >paf_bus_queue_group_rel
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_bus_queue_group_rel' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_bus_queue_group_rel;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(GROUP_CODE, '#'),
+				IFNULL(LAST_UPDATED_TS, '#'),
+				IFNULL(QUEUE_CODE, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_bus_queue_group_rel
+)
+WHERE vr.table_name = 'paf_bus_queue_group_rel';
+
+-- >act_ge_property
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'act_ge_property' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.act_ge_property;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(NAME_, '#'),
+				IFNULL(REV_, '#'),
+				IFNULL(VALUE_, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.act_ge_property
+)
+WHERE vr.table_name = 'act_ge_property';
+
+-- >paf_bus_queue_i18n
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_bus_queue_i18n' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_bus_queue_i18n;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(LABEL, '#'),
+				IFNULL(LANGUAGE, '#'),
+				IFNULL(LAST_UPDATED_TS, '#'),
+				IFNULL(QUEUE_CODE, '#'),
+				IFNULL(SUB_LABEL, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_bus_queue_i18n
+)
+WHERE vr.table_name = 'paf_bus_queue_i18n';
+
+-- >paf_list_group_i18n
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_list_group_i18n' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_list_group_i18n;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(GROUP_ID, '#'),
+				IFNULL(GROUP_DESC_I18N, '#'),
+				IFNULL(LANG, '#'),
+				IFNULL(LAST_UPDATED_TS, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_list_group_i18n
+)
+WHERE vr.table_name = 'paf_list_group_i18n';
+
+-- >paf_list_reject_item_i18n
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_list_reject_item_i18n' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_list_reject_item_i18n;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(ITEM_ID, '#'),
+				IFNULL(ITEM_DESC_I18N, '#'),
+				IFNULL(LANG, '#'),
+				IFNULL(LAST_UPDATED_TS, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_list_reject_item_i18n
+)
+WHERE vr.table_name = 'paf_list_reject_item_i18n';
+
+-- >paf_template
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_template' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_template;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(APP, '#'),
+				IFNULL(CATEGORY, '#'),
+				IFNULL(LAST_UPDATED_TS, '#'),
+				IFNULL(RESOURCE_CONTENT, '#'),
+				IFNULL(RESOURCE_DESC, '#'),
+				IFNULL(RESOURCE_NAME, '#'),
+				IFNULL(RESOURCE_TYPE, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_template
+)
+WHERE vr.table_name = 'paf_template';
+
+
+-- >paf_bus_queue_acl
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_bus_queue_acl' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_bus_queue_acl;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(LAST_UPDATED_TS, '#'),
+				IFNULL(QUEUE_CODE, '#'),
+				IFNULL(ROLE, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_bus_queue_acl
+)
+WHERE vr.table_name = 'paf_bus_queue_acl';
+
+-- >paf_orc_process_def
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_orc_process_def' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_orc_process_def;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(VENDOR_PROCESS_DEF_ID, '#'),
+				IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(LAST_UPDATED_TS, '#'),
+				IFNULL(ORC_PROCESS_DEF_CODE, '#'),
+				IFNULL(ORC_PROCESS_DEF_DESC, '#'),
+				IFNULL(ORC_PROCESS_DEF_NAME, '#'),
+				IFNULL(ORC_PROCESS_SCHEMA, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_orc_process_def
+)
+WHERE vr.table_name = 'paf_orc_process_def';
+
+-- >pe_process_config_override
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'pe_process_config_override' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.pe_process_config_override;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(CONFIG_POINT_SPEL_ID, '#'),
+				IFNULL(ID, '#'),
+				IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(BUS_PROCESS_DEF_CODE, '#'),
+				IFNULL(BUS_PROCESS_VERSION, '#'),
+				IFNULL(CONFIG_POINT_NAME, '#'),
+				IFNULL(CONFIG_POINT_VALUE, '#'),
+				IFNULL(CONFIG_POINT_VALUE_TYPE, '#'),
+				IFNULL(CONTEXT_PATH, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(LAST_UPDATED_BY, '#'),
+				IFNULL(LAST_UPDATED_TS, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.pe_process_config_override
+)
+WHERE vr.table_name = 'pe_process_config_override';
+
+-- >shedlock
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'shedlock' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.shedlock;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(lock_until, '#'),
+				IFNULL(locked_at, '#'),
+				IFNULL(locked_by, '#'),
+				IFNULL(name, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.shedlock
+)
+WHERE vr.table_name = 'shedlock';
+
+-- >paf_bus_process_def
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_bus_process_def' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_bus_process_def;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(APP_CODE, '#'),
+				IFNULL(BUS_PROCESS_DEF_CODE, '#'),
+				IFNULL(BUS_PROCESS_DEF_DESC, '#'),
+				IFNULL(BUS_PROCESS_DEF_NAME, '#'),
+				IFNULL(BUS_PROCESS_SCHEMA, '#'),
+				IFNULL(BUS_PROCESS_VERSION, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(LAST_UPDATED_TS, '#'),
+				IFNULL(ORC_PROCESS_DEF_CODE, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_bus_process_def
+)
+WHERE vr.table_name = 'paf_bus_process_def';
+
+-- >act_re_deployment
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'act_re_deployment' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.act_re_deployment;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(ID_, '#'),
+				IFNULL(TENANT_ID_, '#'),
+				IFNULL(CATEGORY_, '#'),
+				IFNULL(DEPLOY_TIME_, '#'),
+				IFNULL(ENGINE_VERSION_, '#'),
+				IFNULL(KEY_, '#'),
+				IFNULL(NAME_, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.act_re_deployment
+)
+WHERE vr.table_name = 'act_re_deployment';
+
+-- >paf_pat_process_def
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_pat_process_def' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_pat_process_def;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(VENDOR_PROCESS_DEF_ID, '#'),
+				IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(LAST_UPDATED_TS, '#'),
+				IFNULL(PAT_PROCESS_DEF_CODE, '#'),
+				IFNULL(PAT_PROCESS_DEF_DESC, '#'),
+				IFNULL(PAT_PROCESS_DEF_NAME, '#'),
+				IFNULL(PAT_PROCESS_SCHEMA, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_pat_process_def
+)
+WHERE vr.table_name = 'paf_pat_process_def';
+
+-- >paf_list_group_def
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_list_group_def' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_list_group_def;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(GROUP_ID, '#'),
+				IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(GROUP_DESC, '#'),
+				IFNULL(GROUP_NAME, '#'),
+				IFNULL(GROUP_TYPE, '#'),
+				IFNULL(LAST_UPDATED_TS, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_list_group_def
+)
+WHERE vr.table_name = 'paf_list_group_def';
+
+-- >paf_doc_tmplt_fld_def
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_doc_tmplt_fld_def' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_doc_tmplt_fld_def;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(DOC_TMPLT_DEF_CODE, '#'),
+				IFNULL(DOC_TMPLT_FLD_CODE, '#'),
+				IFNULL(FLD_VAL_EXPR_PATTERN, '#'),
+				IFNULL(FLD_VAL_TYPE, '#'),
+				IFNULL(LAST_UPDATED_TS, '#'),
+				IFNULL(MANDATORY_FLAG, '#'),
+				IFNULL(UPDATED_BY, '#'),
+				IFNULL(UPDATED_TS, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_doc_tmplt_fld_def
+)
+WHERE vr.table_name = 'paf_doc_tmplt_fld_def';
+
+-- >paf_bpm_process_def
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_bpm_process_def' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_bpm_process_def;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(BPM_PROCESS_DEF_CODE, '#'),
+				IFNULL(BPM_PROCESS_TYPE, '#'),
+				IFNULL(LAST_UPDATED_TS, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_bpm_process_def
+)
+WHERE vr.table_name = 'paf_bpm_process_def';
+
+-- >paf_doc_tmplt_def_role
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_doc_tmplt_def_role' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_doc_tmplt_def_role;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(DOC_TMPLT_DEF_ROLE_ID, '#'),
+				IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(APPLICABLE_CONDITION_EXPR, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(DOC_TMPLT_DEF_CODE, '#'),
+				IFNULL(LAST_UPDATED_TS, '#'),
+				IFNULL(LEVEL, '#'),
+				IFNULL(ROLE_VAL, '#'),
+				IFNULL(ROLE_VAL_TYPE, '#'),
+				IFNULL(UPDATED_BY, '#'),
+				IFNULL(UPDATED_TS, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_doc_tmplt_def_role
+)
+WHERE vr.table_name = 'paf_doc_tmplt_def_role';
+
+-- >paf_bus_queue_col
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_bus_queue_col' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_bus_queue_col;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(COL_CODE, '#'),
+				IFNULL(COL_LABEL, '#'),
+				IFNULL(COL_NAME, '#'),
+				IFNULL(COL_TYPE, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(DISPLAY_ORDER, '#'),
+				IFNULL(FILTER_PATH_INFO, '#'),
+				IFNULL(FILTERABLE, '#'),
+				IFNULL(FORMATTERS, '#'),
+				IFNULL(LAST_UPDATED_TS, '#'),
+				IFNULL(PARENT_COL_CODE, '#'),
+				IFNULL(PATH_INFO, '#'),
+				IFNULL(POST_TRANSFORMER, '#'),
+				IFNULL(QUEUE_CODE, '#'),
+				IFNULL(SORTABLE, '#'),
+				IFNULL(SORTABLE_PATH_INFO, '#'),
+				IFNULL(TRANSFORMER_RETURN_TYPE, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_bus_queue_col
+)
+WHERE vr.table_name = 'paf_bus_queue_col';
+
+-- >paf_group
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_group' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_group;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(EXTERNAL_GROUP_ID, '#'),
+				IFNULL(GROUP_ID, '#'),
+				IFNULL(PARENT_GROUP_ID, '#'),
+				IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(DERIVED_FLAG, '#'),
+				IFNULL(GROUP_NAME, '#'),
+				IFNULL(GROUP_TYPE, '#'),
+				IFNULL(LAST_UPDATED_TS, '#'),
+				IFNULL(ORG_CODE, '#'),
+				IFNULL(REGION_CODE, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_group
+)
+WHERE vr.table_name = 'paf_group';
+
+-- >paf_event_hdlr_content_custom
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_event_hdlr_content_custom' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_event_hdlr_content_custom;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(CONTENT_CUSTOMIZATION_ID, '#'),
+				IFNULL(HDLR_CASE_ID, '#'),
+				IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(BUS_PROCESS_DEF_CODE, '#'),
+				IFNULL(BUS_PROCESS_VERSION, '#'),
+				IFNULL(CONTENT, '#'),
+				IFNULL(CONTEXT_PATH, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(LANG, '#'),
+				IFNULL(LAST_UPDATED_TS, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_event_hdlr_content_custom
+)
+WHERE vr.table_name = 'paf_event_hdlr_content_custom';
+
+-- >paf_list_reject_item_def
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_list_reject_item_def' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_list_reject_item_def;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(GROUP_ID, '#'),
+				IFNULL(ITEM_ID, '#'),
+				IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(DISPLAY_ORDER, '#'),
+				IFNULL(ENABLE_ADDITIONAL_DETAILS, '#'),
+				IFNULL(HARD_REJECT_FLAG, '#'),
+				IFNULL(ITEM_DESC, '#'),
+				IFNULL(ITEM_NAME, '#'),
+				IFNULL(LAST_UPDATED_TS, '#'),
+				IFNULL(VISIBLE_CFG_POINT_TYPE, '#'),
+				IFNULL(VISIBLE_CFG_POINT_VAL, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_list_reject_item_def
+)
+WHERE vr.table_name = 'paf_list_reject_item_def';
+
+-- >paf_orc_process_rela_def
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_orc_process_rela_def' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_orc_process_rela_def;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(ORC_PROCESS_RELA_ID, '#'),
+				IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(BPM_PROCESS_DEF_CODE, '#'),
+				IFNULL(CONTEXT_PATH, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(DISPLAY_ORDER, '#'),
+				IFNULL(LAST_UPDATED_TS, '#'),
+				IFNULL(ORC_PROCESS_DEF_CODE, '#'),
+				IFNULL(ORC_PROCESS_RELA_DESC, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_orc_process_rela_def
+)
+WHERE vr.table_name = 'paf_orc_process_rela_def';
+
+-- >paf_bus_queue_col_i18n
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_bus_queue_col_i18n' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_bus_queue_col_i18n;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(COL_CODE, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(LABEL, '#'),
+				IFNULL(LANGUAGE, '#'),
+				IFNULL(LAST_UPDATED_TS, '#'),
+				IFNULL(QUEUE_CODE, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_bus_queue_col_i18n
+)
+WHERE vr.table_name = 'paf_bus_queue_col_i18n';
+
+-- >pz_rule_set_audit_fired_rule
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'pz_rule_set_audit_fired_rule' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.pz_rule_set_audit_fired_rule;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(AUDIT_ID, '#'),
+				IFNULL(FIRED_RULE_ID, '#'),
+				IFNULL(LAST_UPDATED_TS, '#'),
+				IFNULL(RULE_NAME, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.pz_rule_set_audit_fired_rule
+)
+WHERE vr.table_name = 'pz_rule_set_audit_fired_rule';
+
+-- >paf_bpm_step_def
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_bpm_step_def' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_bpm_step_def;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(BPM_PROCESS_DEF_CODE, '#'),
+				IFNULL(BPM_STEP_DEF_CODE, '#'),
+				IFNULL(BPM_STEP_DEF_DESC, '#'),
+				IFNULL(BPM_STEP_DEF_NAME, '#'),
+				IFNULL(BPM_STEP_SCHEMA, '#'),
+				IFNULL(BPM_STEP_TYPE, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(DISPLAY_ORDER, '#'),
+				IFNULL(LAST_UPDATED_TS, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_bpm_step_def
+)
+WHERE vr.table_name = 'paf_bpm_step_def';
+
+-- >paf_list_check_item_def
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_list_check_item_def' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_list_check_item_def;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(AUTO_CHECKED_CFG_POINT_SPEL_ID, '#'),
+				IFNULL(GROUP_ID, '#'),
+				IFNULL(ITEM_ID, '#'),
+				IFNULL(PARENT_ITEM_ID, '#'),
+				IFNULL(VISIBLE_CFG_POINT_SPEL_ID, '#'),
+				IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(AUTO_CHECKED_CFG_POINT_TYPE, '#'),
+				IFNULL(AUTO_CHECKED_CFG_POINT_VAL, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(DISPLAY_ORDER, '#'),
+				IFNULL(DISPLAY_TYPE, '#'),
+				IFNULL(ITEM_DESC, '#'),
+				IFNULL(ITEM_NAME, '#'),
+				IFNULL(LAST_UPDATED_TS, '#'),
+				IFNULL(REACTION_TYPE, '#'),
+				IFNULL(VISIBLE_CFG_POINT_TYPE, '#'),
+				IFNULL(VISIBLE_CFG_POINT_VAL, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_list_check_item_def
+)
+WHERE vr.table_name = 'paf_list_check_item_def';
+
+-- >paf_ref_table
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_ref_table' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_ref_table;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(REF_TABLE_ID, '#'),
+				IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(APPROVED_BY, '#'),
+				IFNULL(APPROVED_TS, '#'),
+				IFNULL(CHG_HISTORY_PRESERVE_DAYS, '#'),
+				IFNULL(COL1_NAME, '#'),
+				IFNULL(COL1_TYPE, '#'),
+				IFNULL(COL1_TYPE_CONSTRAINT, '#'),
+				IFNULL(COL2_NAME, '#'),
+				IFNULL(COL2_TYPE, '#'),
+				IFNULL(COL2_TYPE_CONSTRAINT, '#'),
+				IFNULL(COL3_NAME, '#'),
+				IFNULL(COL3_TYPE, '#'),
+				IFNULL(COL3_TYPE_CONSTRAINT, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(EDITABLE, '#'),
+				IFNULL(LAST_UPDATED_TS, '#'),
+				IFNULL(MULTI_LINGUAL, '#'),
+				IFNULL(NEED_APPROVAL_FOR_EDIT, '#'),
+				IFNULL(REF_TABLE_DESC, '#'),
+				IFNULL(REF_TABLE_NAME, '#'),
+				IFNULL(SCOPE_TYPE, '#'),
+				IFNULL(SCOPE_VALUE, '#'),
+				IFNULL(UPDATED_BY, '#'),
+				IFNULL(UPDATED_TS, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_ref_table
+)
+WHERE vr.table_name = 'paf_ref_table';
+
+-- >paf_bpm_process_config_def
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_bpm_process_config_def' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_bpm_process_config_def;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(BPM_PROCESS_CONFIG_ID, '#'),
+				IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(BPM_PROCESS_DEF_CODE, '#'),
+				IFNULL(CONFIG_POINT_ATTR, '#'),
+				IFNULL(CONFIG_POINT_DESC, '#'),
+				IFNULL(CONFIG_POINT_NAME, '#'),
+				IFNULL(CONFIG_POINT_RESULT_TYPE, '#'),
+				IFNULL(CONFIG_POINT_TYPE, '#'),
+				IFNULL(CONFIG_POINT_VALUE, '#'),
+				IFNULL(CONFIG_POINT_VALUE_TYPE, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(DISPLAY_ORDER, '#'),
+				IFNULL(LAST_UPDATED_TS, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_bpm_process_config_def
+)
+WHERE vr.table_name = 'paf_bpm_process_config_def';
+
+-- >pe_step_config_override
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'pe_step_config_override' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.pe_step_config_override;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(CONFIG_POINT_SPEL_ID, '#'),
+				IFNULL(ID, '#'),
+				IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(BPM_STEP_DEF_CODE, '#'),
+				IFNULL(BUS_PROCESS_DEF_CODE, '#'),
+				IFNULL(BUS_PROCESS_VERSION, '#'),
+				IFNULL(CONFIG_POINT_NAME, '#'),
+				IFNULL(CONFIG_POINT_VALUE, '#'),
+				IFNULL(CONFIG_POINT_VALUE_TYPE, '#'),
+				IFNULL(CONTEXT_PATH, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(LAST_UPDATED_BY, '#'),
+				IFNULL(LAST_UPDATED_TS, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.pe_step_config_override
+)
+WHERE vr.table_name = 'pe_step_config_override';
+
+-- >paf_list_follow_up_def
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_list_follow_up_def' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_list_follow_up_def;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(GROUP_ID, '#'),
+				IFNULL(ITEM_ID, '#'),
+				IFNULL(SLEEP_DURATION_CFG_POINT_SPEL_ID, '#'),
+				IFNULL(VISIBLE_CFG_POINT_SPEL_ID, '#'),
+				IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(AUDIT_LOG_ENTRY, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(DISPLAY_ORDER, '#'),
+				IFNULL(ENABLE_ADDITIONAL_DETAILS, '#'),
+				IFNULL(ITEM_DESC, '#'),
+				IFNULL(ITEM_NAME, '#'),
+				IFNULL(LAST_UPDATED_TS, '#'),
+				IFNULL(REACTION_SUB_TYPE, '#'),
+				IFNULL(REACTION_TYPE, '#'),
+				IFNULL(SLEEP_DURATION, '#'),
+				IFNULL(SLEEP_DURATION_CFG_POINT_TYPE, '#'),
+				IFNULL(UPDATED_BY, '#'),
+				IFNULL(UPDATED_TS, '#'),
+				IFNULL(VISIBLE_CFG_POINT_TYPE, '#'),
+				IFNULL(VISIBLE_CFG_POINT_VAL, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_list_follow_up_def
+)
+WHERE vr.table_name = 'paf_list_follow_up_def';
+
+-- >paf_orc_process_config_def
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_orc_process_config_def' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_orc_process_config_def;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(BPM_PROCESS_CONFIG_ID, '#'),
+				IFNULL(ORC_PROCESS_RELA_ID, '#'),
+				IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(CONFIG_POINT_DESC, '#'),
+				IFNULL(CONFIG_POINT_VALUE, '#'),
+				IFNULL(CONFIG_POINT_VALUE_TYPE, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(LAST_UPDATED_TS, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_orc_process_config_def
+)
+WHERE vr.table_name = 'paf_orc_process_config_def';
+
+-- >paf_doc_tmplt_process_rel_def
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_doc_tmplt_process_rel_def' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_doc_tmplt_process_rel_def;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(REQUESTLET_ID_BINDING, '#'),
+				IFNULL(REQUESTLET_REF_ID_BINDING, '#'),
+				IFNULL(ROOTMODEL_ID_BINDING, '#'),
+				IFNULL(ROOTMODEL_REF_ID_BINDING, '#'),
+				IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(APPLICABLE_CONDITION_EXPR, '#'),
+				IFNULL(BPM_PHASE_CODE, '#'),
+				IFNULL(BPM_PROCESS_DEF_CODE, '#'),
+				IFNULL(BPM_STEP_DEF_CODE, '#'),
+				IFNULL(BUS_PROCESS_DEF_CODE, '#'),
+				IFNULL(BUS_PROCESS_VERSION, '#'),
+				IFNULL(CONTEXT_PATH, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(DOC_TMPLT_DEF_CODE, '#'),
+				IFNULL(DOC_TMPLT_PROCESS_REL_DEF_CODE, '#'),
+				IFNULL(DUPLICATES_DETECTION_ATTRS, '#'),
+				IFNULL(ENTITY_SIGNING_AUTHORITY_STRATEGY, '#'),
+				IFNULL(LAST_UPDATED_TS, '#'),
+				IFNULL(OWNER_KEY, '#'),
+				IFNULL(REQ_DATA_TO_DOC_TMPLT_BINDING, '#'),
+				IFNULL(REQUESTLET_ITERATOR_EXPR, '#'),
+				IFNULL(ROOTMODEL_ITERATOR_EXPR, '#'),
+				IFNULL(UPDATED_BY, '#'),
+				IFNULL(UPDATED_TS, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_doc_tmplt_process_rel_def
+)
+WHERE vr.table_name = 'paf_doc_tmplt_process_rel_def';
+
+-- >paf_doc_tmplt_def
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_doc_tmplt_def' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_doc_tmplt_def;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(ALLOW_IN_SESSION_SIGN_COND, '#'),
+				IFNULL(ALLOW_REMOTE_SIGN_COND, '#'),
+				IFNULL(ALLOW_WET_SIGN_COND, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(DISPLAY_ORDER, '#'),
+				IFNULL(DOC_REPEATED_COUNT_EXPR, '#'),
+				IFNULL(DOC_TMPLT_DEF_CODE, '#'),
+				IFNULL(DOC_TMPLT_DESCRIPTION, '#'),
+				IFNULL(DOC_TMPLT_FMT_TYPE, '#'),
+				IFNULL(DOC_TMPLT_MODEL_MAPPING_NAME, '#'),
+				IFNULL(DOC_TMPLT_SCHEMA_DEF_CODE, '#'),
+				IFNULL(DOC_TMPLT_TYPE, '#'),
+				IFNULL(LAST_UPDATED_TS, '#'),
+				IFNULL(ORG_CODE, '#'),
+				IFNULL(UPDATED_BY, '#'),
+				IFNULL(UPDATED_TS, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_doc_tmplt_def
+)
+WHERE vr.table_name = 'paf_doc_tmplt_def';
+
+-- >paf_bus_process_config
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_bus_process_config' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_bus_process_config;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(BPM_PROCESS_CONFIG_ID, '#'),
+				IFNULL(ORC_PROCESS_RELA_ID, '#'),
+				IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(BUS_PROCESS_DEF_CODE, '#'),
+				IFNULL(BUS_PROCESS_VERSION, '#'),
+				IFNULL(CONFIG_POINT_DESC, '#'),
+				IFNULL(CONFIG_POINT_VALUE, '#'),
+				IFNULL(CONFIG_POINT_VALUE_TYPE, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(LAST_UPDATED_TS, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_bus_process_config
+)
+WHERE vr.table_name = 'paf_bus_process_config';
+
+-- >paf_list_check_item_i18n
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_list_check_item_i18n' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_list_check_item_i18n;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(ITEM_ID, '#'),
+				IFNULL(ITEM_DESC_I18N, '#'),
+				IFNULL(LANG, '#'),
+				IFNULL(LAST_UPDATED_TS, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_list_check_item_i18n
+)
+WHERE vr.table_name = 'paf_list_check_item_i18n';
+
+-- >paf_event_hdlr
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_event_hdlr' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_event_hdlr;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(EVENT_HDLR_ID, '#'),
+				IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(BPM_PROCESS_DEF_CODE, '#'),
+				IFNULL(BPM_STEP_DEF_CODE, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(EVENT_NAME, '#'),
+				IFNULL(HDLR_TYPE, '#'),
+				IFNULL(LAST_UPDATED_TS, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_event_hdlr
+)
+WHERE vr.table_name = 'paf_event_hdlr';
+
+-- >paf_ref_table_change_log
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_ref_table_change_log' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_ref_table_change_log;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(CHANGE_LOG_ID, '#'),
+				IFNULL(CHANGE_REQ_ID, '#'),
+				IFNULL(REF_ITEM_ID, '#'),
+				IFNULL(REF_TABLE_ID, '#'),
+				IFNULL(ACTION_TYPE, '#'),
+				IFNULL(APPROVED_BY, '#'),
+				IFNULL(APPROVED_TS, '#'),
+				IFNULL(DATA, '#'),
+				IFNULL(LAST_UPDATED_TS, '#'),
+				IFNULL(UPDATED_BY, '#'),
+				IFNULL(UPDATED_TS, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_ref_table_change_log
+)
+WHERE vr.table_name = 'paf_ref_table_change_log';
+
+-- >paf_resource_acl
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_resource_acl' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_resource_acl;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(RESOURCE_ACL_ID, '#'),
+				IFNULL(ACTION_NM, '#'),
+				IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(DESCRIPTION, '#'),
+				IFNULL(LAST_UPDATED_TS, '#'),
+				IFNULL(RESOURCE_CATEGORY, '#'),
+				IFNULL(RESOURCE_NM, '#'),
+				IFNULL(ROLE_NM, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_resource_acl
+)
+WHERE vr.table_name = 'paf_resource_acl';
+
+-- >paf_list_follow_up_i18n
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_list_follow_up_i18n' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_list_follow_up_i18n;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(ITEM_ID, '#'),
+				IFNULL(ITEM_DESC_I18N, '#'),
+				IFNULL(LANG, '#'),
+				IFNULL(LAST_UPDATED_TS, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_list_follow_up_i18n
+)
+WHERE vr.table_name = 'paf_list_follow_up_i18n';
+
+-- >paf_bpm_step_config_def
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_bpm_step_config_def' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_bpm_step_config_def;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(BPM_STEP_CONFIG_ID, '#'),
+				IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(BPM_PROCESS_DEF_CODE, '#'),
+				IFNULL(BPM_STEP_DEF_CODE, '#'),
+				IFNULL(CONFIG_POINT_ATTR, '#'),
+				IFNULL(CONFIG_POINT_DESC, '#'),
+				IFNULL(CONFIG_POINT_NAME, '#'),
+				IFNULL(CONFIG_POINT_RESULT_TYPE, '#'),
+				IFNULL(CONFIG_POINT_TYPE, '#'),
+				IFNULL(CONFIG_POINT_VALUE, '#'),
+				IFNULL(CONFIG_POINT_VALUE_TYPE, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(DISPLAY_ORDER, '#'),
+				IFNULL(LAST_UPDATED_TS, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_bpm_step_config_def
+)
+WHERE vr.table_name = 'paf_bpm_step_config_def';
+
+-- >paf_ref_table_item_prop_def
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_ref_table_item_prop_def' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_ref_table_item_prop_def;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(PROP_VALUE_REF_TABLE_ID, '#'),
+				IFNULL(REF_TABLE_ID, '#'),
+				IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(DISPLAY_ORDER, '#'),
+				IFNULL(LAST_UPDATED_TS, '#'),
+				IFNULL(PROP_DEFAULT_VALUE, '#'),
+				IFNULL(PROP_DESC, '#'),
+				IFNULL(PROP_NAME, '#'),
+				IFNULL(PROP_TYPE, '#'),
+				IFNULL(PROP_TYPE_CONSTRAINT, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_ref_table_item_prop_def
+)
+WHERE vr.table_name = 'paf_ref_table_item_prop_def';
+
+-- >paf_event_hdlr_case
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_event_hdlr_case' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_event_hdlr_case;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(EVENT_HDLR_ID, '#'),
+				IFNULL(HDLR_CASE_ID, '#'),
+				IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(CASE_TRIGGER_EXPR, '#'),
+				IFNULL(CONTENT_ARGS, '#'),
+				IFNULL(CONTENT_ATTRS, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(DEFAULT_CONTENT, '#'),
+				IFNULL(LAST_UPDATED_TS, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_event_hdlr_case
+)
+WHERE vr.table_name = 'paf_event_hdlr_case';
+
+-- >act_ru_timer_job
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'act_ru_timer_job' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.act_ru_timer_job;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(EXCEPTION_STACK_ID_, '#'),
+				IFNULL(EXECUTION_ID_, '#'),
+				IFNULL(ID_, '#'),
+				IFNULL(PROC_DEF_ID_, '#'),
+				IFNULL(PROCESS_INSTANCE_ID_, '#'),
+				IFNULL(TENANT_ID_, '#'),
+				IFNULL(DUEDATE_, '#'),
+				IFNULL(EXCEPTION_MSG_, '#'),
+				IFNULL(EXCLUSIVE_, '#'),
+				IFNULL(HANDLER_CFG_, '#'),
+				IFNULL(HANDLER_TYPE_, '#'),
+				IFNULL(LOCK_EXP_TIME_, '#'),
+				IFNULL(LOCK_OWNER_, '#'),
+				IFNULL(REPEAT_, '#'),
+				IFNULL(RETRIES_, '#'),
+				IFNULL(REV_, '#'),
+				IFNULL(TYPE_, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.act_ru_timer_job
+)
+WHERE vr.table_name = 'act_ru_timer_job';
+
+-- >paf_doc_tmplt_i18n_def
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_doc_tmplt_i18n_def' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_doc_tmplt_i18n_def;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(DOC_TMPLT_DEF_CODE, '#'),
+				IFNULL(DOC_TMPLT_I18N_DESC, '#'),
+				IFNULL(DOC_TMPLT_I18N_NAME, '#'),
+				IFNULL(DOC_TMPLT_I18N_PATH, '#'),
+				IFNULL(LANG, '#'),
+				IFNULL(LAST_UPDATED_TS, '#'),
+				IFNULL(UPDATED_BY, '#'),
+				IFNULL(UPDATED_TS, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_doc_tmplt_i18n_def
+)
+WHERE vr.table_name = 'paf_doc_tmplt_i18n_def';
+
+-- >pz_rule_set_audit
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'pz_rule_set_audit' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.pz_rule_set_audit;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(AUDIT_ID, '#'),
+				IFNULL(RULE_SET_ID, '#'),
+				IFNULL(CHANGELOG, '#'),
+				IFNULL(DECISION_TABLE, '#'),
+				IFNULL(DRL, '#'),
+				IFNULL(DRL_CHECKSUM, '#'),
+				IFNULL(EXECUTION_TS, '#'),
+				IFNULL(LAST_UPDATED_TS, '#'),
+				IFNULL(NAME, '#'),
+				IFNULL(VERSION, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.pz_rule_set_audit
+)
+WHERE vr.table_name = 'pz_rule_set_audit';
+
+-- >act_ru_deadletter_job
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'act_ru_deadletter_job' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.act_ru_deadletter_job;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(EXCEPTION_STACK_ID_, '#'),
+				IFNULL(EXECUTION_ID_, '#'),
+				IFNULL(ID_, '#'),
+				IFNULL(PROC_DEF_ID_, '#'),
+				IFNULL(PROCESS_INSTANCE_ID_, '#'),
+				IFNULL(TENANT_ID_, '#'),
+				IFNULL(DUEDATE_, '#'),
+				IFNULL(EXCEPTION_MSG_, '#'),
+				IFNULL(EXCLUSIVE_, '#'),
+				IFNULL(HANDLER_CFG_, '#'),
+				IFNULL(HANDLER_TYPE_, '#'),
+				IFNULL(REPEAT_, '#'),
+				IFNULL(REV_, '#'),
+				IFNULL(TYPE_, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.act_ru_deadletter_job
+)
+WHERE vr.table_name = 'act_ru_deadletter_job';
+
+-- >paf_orc_step_config_def
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_orc_step_config_def' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_orc_step_config_def;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(BPM_STEP_CONFIG_ID, '#'),
+				IFNULL(ORC_PROCESS_RELA_ID, '#'),
+				IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(CONFIG_POINT_DESC, '#'),
+				IFNULL(CONFIG_POINT_VALUE, '#'),
+				IFNULL(CONFIG_POINT_VALUE_TYPE, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(LAST_UPDATED_TS, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_orc_step_config_def
+)
+WHERE vr.table_name = 'paf_orc_step_config_def';
+
+-- >act_re_procdef
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'act_re_procdef' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.act_re_procdef;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(DEPLOYMENT_ID_, '#'),
+				IFNULL(ID_, '#'),
+				IFNULL(TENANT_ID_, '#'),
+				IFNULL(CATEGORY_, '#'),
+				IFNULL(DESCRIPTION_, '#'),
+				IFNULL(DGRM_RESOURCE_NAME_, '#'),
+				IFNULL(ENGINE_VERSION_, '#'),
+				IFNULL(HAS_GRAPHICAL_NOTATION_, '#'),
+				IFNULL(HAS_START_FORM_KEY_, '#'),
+				IFNULL(KEY_, '#'),
+				IFNULL(NAME_, '#'),
+				IFNULL(RESOURCE_NAME_, '#'),
+				IFNULL(REV_, '#'),
+				IFNULL(SUSPENSION_STATE_, '#'),
+				IFNULL(VERSION_, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.act_re_procdef
+)
+WHERE vr.table_name = 'act_re_procdef';
+
+-- >paf_bus_step_config
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_bus_step_config' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_bus_step_config;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(BPM_STEP_CONFIG_ID, '#'),
+				IFNULL(ORC_PROCESS_RELA_ID, '#'),
+				IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(BUS_PROCESS_DEF_CODE, '#'),
+				IFNULL(BUS_PROCESS_VERSION, '#'),
+				IFNULL(CONFIG_POINT_DESC, '#'),
+				IFNULL(CONFIG_POINT_VALUE, '#'),
+				IFNULL(CONFIG_POINT_VALUE_TYPE, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(LAST_UPDATED_TS, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_bus_step_config
+)
+WHERE vr.table_name = 'paf_bus_step_config';
+
+-- >pe_cesd473_submission_item
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'pe_cesd473_submission_item' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.pe_cesd473_submission_item;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(BUS_PROCESS_ID, '#'),
+				IFNULL(DOCUSIGN_ENVELOPE_ID, '#'),
+				IFNULL(SUBMISSION_ID, '#'),
+				IFNULL(SUBMISSION_ITEM_ID, '#'),
+				IFNULL(ACCOUNT_NUMBER, '#'),
+				IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(ADVISOR_CODE, '#'),
+				IFNULL(ADVISOR_EMAIL, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(CUSTOMER_CELL, '#'),
+				IFNULL(CUSTOMER_CLIENT_NUMBER, '#'),
+				IFNULL(CUSTOMER_EMAIL, '#'),
+				IFNULL(CUSTOMER_NAME, '#'),
+				IFNULL(DOCUSIGN_STATUS, '#'),
+				IFNULL(FILENET_STATUS, '#'),
+				IFNULL(LANG, '#'),
+				IFNULL(LAST_UPDATED_BY, '#'),
+				IFNULL(LAST_UPDATED_TS, '#'),
+				IFNULL(SUBMIT_ATTEMPTS, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.pe_cesd473_submission_item
+)
+WHERE vr.table_name = 'pe_cesd473_submission_item';
+
+-- >paf_bus_process_stat
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_bus_process_stat' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_bus_process_stat;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(IDS, '#'),
+				IFNULL(STAT_ID, '#'),
+				IFNULL(APP_CODE, '#'),
+				IFNULL(COUNT, '#'),
+				IFNULL(EXECUTED_TS, '#'),
+				IFNULL(FORMAT_DATE_DESC, '#'),
+				IFNULL(LAST_UPDATED_TS, '#'),
+				IFNULL(ORG_CODE, '#'),
+				IFNULL(PROCESS_DEF_CODE, '#'),
+				IFNULL(PROCESS_SUBTYPE_CODE, '#'),
+				IFNULL(PROCESS_TYPE_CODE, '#'),
+				IFNULL(STAT_DATA, '#'),
+				IFNULL(STAT_DATE, '#'),
+				IFNULL(STAT_TYPE, '#'),
+				IFNULL(STATUS, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_bus_process_stat
+)
+WHERE vr.table_name = 'paf_bus_process_stat';
+
+-- >pe_event_hub_service_queue
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'pe_event_hub_service_queue' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.pe_event_hub_service_queue;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(EVENT_ID, '#'),
+				IFNULL(PROCESS_ID, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(EVENT_INFO, '#'),
+				IFNULL(LAST_ATTEMPT_TS, '#'),
+				IFNULL(LAST_UPDATED_TS, '#'),
+				IFNULL(PARTITION_KEY, '#'),
+				IFNULL(PREVIOUS_ATTEMPTS, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.pe_event_hub_service_queue
+)
+WHERE vr.table_name = 'pe_event_hub_service_queue';
+
+-- >paf_doc_tmplt_sig_def
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_doc_tmplt_sig_def' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_doc_tmplt_sig_def;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(APPLICABLE_CONDITION_EXPR, '#'),
+				IFNULL(CELL_PHONE_MODEL_BINDING, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(DOC_TMPLT_DEF_CODE, '#'),
+				IFNULL(LAST_UPDATED_TS, '#'),
+				IFNULL(RECIPIENT_EMAIL_MODEL_BINDING, '#'),
+				IFNULL(RECIPIENT_KEY_MODEL_BINDING, '#'),
+				IFNULL(RECIPIENT_NAME_MODEL_BINDING, '#'),
+				IFNULL(SIG_DEF_CODE, '#'),
+				IFNULL(SIG_DESC, '#'),
+				IFNULL(SIG_TYPE, '#'),
+				IFNULL(UPDATED_BY, '#'),
+				IFNULL(UPDATED_TS, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_doc_tmplt_sig_def
+)
+WHERE vr.table_name = 'paf_doc_tmplt_sig_def';
+
+-- >paf_doc_tmplt_sig_anchor_def
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_doc_tmplt_sig_anchor_def' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_doc_tmplt_sig_anchor_def;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(ANCHOR_CASE_SENSITIVE, '#'),
+				IFNULL(ANCHOR_NAME, '#'),
+				IFNULL(ANCHOR_OFFSET_X, '#'),
+				IFNULL(ANCHOR_OFFSET_Y, '#'),
+				IFNULL(ANCHOR_UNIT, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(DOC_TMPLT_DEF_CODE, '#'),
+				IFNULL(FONT_COLOR, '#'),
+				IFNULL(LANG, '#'),
+				IFNULL(LAST_UPDATED_TS, '#'),
+				IFNULL(OPTIONAL, '#'),
+				IFNULL(PAGE_NUM, '#'),
+				IFNULL(POS_X, '#'),
+				IFNULL(POS_Y, '#'),
+				IFNULL(SCALE_PERCENTAGE, '#'),
+				IFNULL(SIG_DEF_CODE, '#'),
+				IFNULL(SIG_RESOURCE_NAME, '#'),
+				IFNULL(TOOLTIP, '#'),
+				IFNULL(UPDATED_BY, '#'),
+				IFNULL(UPDATED_TS, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_doc_tmplt_sig_anchor_def
+)
+WHERE vr.table_name = 'paf_doc_tmplt_sig_anchor_def';
+
+-- >paf_ref_table_item
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_ref_table_item' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_ref_table_item;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(REF_ITEM_ID, '#'),
+				IFNULL(REF_TABLE_ID, '#'),
+				IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(APPROVED_BY, '#'),
+				IFNULL(APPROVED_TS, '#'),
+				IFNULL(COL1_VAL, '#'),
+				IFNULL(COL2_VAL, '#'),
+				IFNULL(COL3_VAL, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(DISPLAY_ORDER, '#'),
+				IFNULL(LAST_UPDATED_TS, '#'),
+				IFNULL(REF_ITEM_DESC, '#'),
+				IFNULL(REF_ITEM_NAME, '#'),
+				IFNULL(UPDATED_BY, '#'),
+				IFNULL(UPDATED_TS, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_ref_table_item
+)
+WHERE vr.table_name = 'paf_ref_table_item';
+
+-- >act_ru_task
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'act_ru_task' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.act_ru_task;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(EXECUTION_ID_, '#'),
+				IFNULL(ID_, '#'),
+				IFNULL(PARENT_TASK_ID_, '#'),
+				IFNULL(PROC_DEF_ID_, '#'),
+				IFNULL(PROC_INST_ID_, '#'),
+				IFNULL(TENANT_ID_, '#'),
+				IFNULL(ASSIGNEE_, '#'),
+				IFNULL(CATEGORY_, '#'),
+				IFNULL(CLAIM_TIME_, '#'),
+				IFNULL(CREATE_TIME_, '#'),
+				IFNULL(DELEGATION_, '#'),
+				IFNULL(DESCRIPTION_, '#'),
+				IFNULL(DUE_DATE_, '#'),
+				IFNULL(FORM_KEY_, '#'),
+				IFNULL(NAME_, '#'),
+				IFNULL(OWNER_, '#'),
+				IFNULL(PRIORITY_, '#'),
+				IFNULL(REV_, '#'),
+				IFNULL(SUSPENSION_STATE_, '#'),
+				IFNULL(TASK_DEF_KEY_, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.act_ru_task
+)
+WHERE vr.table_name = 'act_ru_task';
+
+-- >act_ru_identitylink
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'act_ru_identitylink' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.act_ru_identitylink;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(GROUP_ID_, '#'),
+				IFNULL(ID_, '#'),
+				IFNULL(PROC_DEF_ID_, '#'),
+				IFNULL(PROC_INST_ID_, '#'),
+				IFNULL(TASK_ID_, '#'),
+				IFNULL(USER_ID_, '#'),
+				IFNULL(REV_, '#'),
+				IFNULL(TYPE_, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.act_ru_identitylink
+)
+WHERE vr.table_name = 'act_ru_identitylink';
+
+-- >act_ru_event_subscr
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'act_ru_event_subscr' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.act_ru_event_subscr;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(ACTIVITY_ID_, '#'),
+				IFNULL(EXECUTION_ID_, '#'),
+				IFNULL(ID_, '#'),
+				IFNULL(PROC_DEF_ID_, '#'),
+				IFNULL(PROC_INST_ID_, '#'),
+				IFNULL(TENANT_ID_, '#'),
+				IFNULL(CONFIGURATION_, '#'),
+				IFNULL(CREATED_, '#'),
+				IFNULL(EVENT_NAME_, '#'),
+				IFNULL(EVENT_TYPE_, '#'),
+				IFNULL(REV_, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.act_ru_event_subscr
+)
+WHERE vr.table_name = 'act_ru_event_subscr';
+
+-- >paf_user
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_user' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_user;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(SUPERVISOR_ID, '#'),
+				IFNULL(USER_ID, '#'),
+				IFNULL(ACTIVE_FLAG, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_TS, '#'),
+				IFNULL(EMAIL, '#'),
+				IFNULL(LAST_UPDATED_TS, '#'),
+				IFNULL(MOBILE, '#'),
+				IFNULL(ORG_CODE, '#'),
+				IFNULL(PASSWORD, '#'),
+				IFNULL(REGION_CODE, '#'),
+				IFNULL(USER_NAME, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_user
+)
+WHERE vr.table_name = 'paf_user';
+
+-- >paf_user_group
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'paf_user_group' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_pe.paf_user_group;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(ID, '#'),
+				IFNULL(my_row_id, '#'),
+				IFNULL(UNIQUE_KEY, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_pe.paf_user_group
+)
+WHERE vr.table_name = 'paf_user_group';
+
+select * from validation_results;

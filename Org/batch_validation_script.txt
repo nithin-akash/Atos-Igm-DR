@@ -1,0 +1,643 @@
+DROP TEMPORARY TABLE IF EXISTS validation_results;
+CREATE TEMPORARY TABLE validation_results (
+    table_name        VARCHAR(255),
+    row_count         BIGINT,
+    checksum		  BIGINT,
+    chk_type		  VARCHAR(255),
+    chk_cols		  VARCHAR(255)
+);
+
+-- prodstg_batch
+-- >batch_file_upload
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'batch_file_upload' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_batch.batch_file_upload;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(CORRELATION_ID, '#'),
+				IFNULL(FILE_UPLOAD_ID, '#'),
+				IFNULL(JOB_INSTANCE_ID, '#'),
+				IFNULL(REF_IMPL_FILE_IDENTIFIER, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_ON, '#'),
+				IFNULL(ERROR_REASON, '#'),
+				IFNULL(FILE_CHECKSUM, '#'),
+				IFNULL(FILE_FORMAT, '#'),
+				IFNULL(FILE_HEADER, '#'),
+				IFNULL(FILE_NAME, '#'),
+				IFNULL(FILE_SUBTYPE, '#'),
+				IFNULL(FILE_TYPE, '#'),
+				IFNULL(PROCESS_STATUS, '#'),
+				IFNULL(UPDATED_BY, '#'),
+				IFNULL(UPDATED_ON, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_batch.batch_file_upload
+)
+WHERE vr.table_name = 'batch_file_upload';
+
+-- >batch_file_item
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'batch_file_item' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_batch.batch_file_item;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(BATCH_FILE_ITEM_ID, '#'),
+				IFNULL(FILE_UPLOAD_ID, '#'),
+				IFNULL(JOB_INSTANCE_ID, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_ON, '#'),
+				IFNULL(ERROR_CODE, '#'),
+				IFNULL(ERROR_REASON, '#'),
+				IFNULL(LINE_NUMBER, '#'),
+				IFNULL(LINE_VALUE, '#'),
+				IFNULL(PAYLOAD_NUMBER, '#'),
+				IFNULL(PAYLOAD_RECORD_NUMBER, '#'),
+				IFNULL(STATUS, '#'),
+				IFNULL(UPDATED_BY, '#'),
+				IFNULL(UPDATED_ON, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_batch.batch_file_item
+)
+WHERE vr.table_name = 'batch_file_item';
+
+-- >batch_job_execution
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'batch_job_execution' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_batch.batch_job_execution;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(JOB_EXECUTION_ID, '#'),
+				IFNULL(JOB_EXECUTION_ID, '#'),
+				IFNULL(JOB_INSTANCE_ID, '#'),
+				IFNULL(JOB_INSTANCE_ID, '#'),
+				IFNULL(CREATE_TIME, '#'),
+				IFNULL(CREATE_TIME, '#'),
+				IFNULL(END_TIME, '#'),
+				IFNULL(END_TIME, '#'),
+				IFNULL(EXIT_CODE, '#'),
+				IFNULL(EXIT_CODE, '#'),
+				IFNULL(EXIT_MESSAGE, '#'),
+				IFNULL(EXIT_MESSAGE, '#'),
+				IFNULL(JOB_CONFIGURATION_LOCATION, '#'),
+				IFNULL(JOB_CONFIGURATION_LOCATION, '#'),
+				IFNULL(LAST_UPDATED, '#'),
+				IFNULL(LAST_UPDATED, '#'),
+				IFNULL(START_TIME, '#'),
+				IFNULL(START_TIME, '#'),
+				IFNULL(STATUS, '#'),
+				IFNULL(STATUS, '#'),
+				IFNULL(VERSION, '#'),
+				IFNULL(VERSION, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_batch.batch_job_execution
+)
+WHERE vr.table_name = 'batch_job_execution';
+
+-- >batch_job_execution_context
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'batch_job_execution_context' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_batch.batch_job_execution_context;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(JOB_EXECUTION_ID, '#'),
+				IFNULL(JOB_EXECUTION_ID, '#'),
+				IFNULL(SERIALIZED_CONTEXT, '#'),
+				IFNULL(SERIALIZED_CONTEXT, '#'),
+				IFNULL(SHORT_CONTEXT, '#'),
+				IFNULL(SHORT_CONTEXT, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_batch.batch_job_execution_context
+)
+WHERE vr.table_name = 'batch_job_execution_context';
+
+-- >batch_job_instance
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'batch_job_instance' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_batch.batch_job_instance;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(JOB_INSTANCE_ID, '#'),
+				IFNULL(JOB_INSTANCE_ID, '#'),
+				IFNULL(JOB_KEY, '#'),
+				IFNULL(JOB_KEY, '#'),
+				IFNULL(JOB_NAME, '#'),
+				IFNULL(JOB_NAME, '#'),
+				IFNULL(VERSION, '#'),
+				IFNULL(VERSION, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_batch.batch_job_instance
+)
+WHERE vr.table_name = 'batch_job_instance';
+
+-- >batch_step_execution_context
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'batch_step_execution_context' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_batch.batch_step_execution_context;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(STEP_EXECUTION_ID, '#'),
+				IFNULL(STEP_EXECUTION_ID, '#'),
+				IFNULL(SERIALIZED_CONTEXT, '#'),
+				IFNULL(SERIALIZED_CONTEXT, '#'),
+				IFNULL(SHORT_CONTEXT, '#'),
+				IFNULL(SHORT_CONTEXT, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_batch.batch_step_execution_context
+)
+WHERE vr.table_name = 'batch_step_execution_context';	
+
+-- >stg_area
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'stg_area' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_batch.stg_area;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(AREA_ID, '#'),
+				IFNULL(BATCH_FILE_ITEM_ID, '#'),
+				IFNULL(BATCH_FILE_UPLOAD_ID, '#'),
+				IFNULL(AREA_FRENCH_NAME, '#'),
+				IFNULL(AREA_FRENCH_NAME_ABBREVIATED, '#'),
+				IFNULL(AREA_NAME, '#'),
+				IFNULL(AREA_NAME_ABBREVIATED, '#'),
+				IFNULL(AREA_VP_FIRST_NAME, '#'),
+				IFNULL(AREA_VP_LAST_NAME, '#'),
+				IFNULL(BATCH_DATE, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_ON, '#'),
+				IFNULL(PAYLOAD_CDC_IND, '#'),
+				IFNULL(PAYLOAD_NUMBER, '#'),
+				IFNULL(PAYLOAD_RECORD_NUMBER, '#'),
+				IFNULL(PAYLOAD_SUBTYPE, '#'),
+				IFNULL(UPDATED_BY, '#'),
+				IFNULL(UPDATED_ON, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_batch.stg_area
+)
+WHERE vr.table_name = 'stg_area';
+
+-- >stg_client_advisor_relationship
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'stg_client_advisor_relationship' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_batch.stg_client_advisor_relationship;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(BATCH_FILE_ITEM_ID, '#'),
+				IFNULL(BATCH_FILE_UPLOAD_ID, '#'),
+				IFNULL(CLIENT_CONSULTANT_ID, '#'),
+				IFNULL(CLIENT_FAMILY_GROUP_ID, '#'),
+				IFNULL(CLIENT_SOURCE_ID, '#'),
+				IFNULL(CLIENT_SOURCE_ID_TYPE, '#'),
+				IFNULL(BATCH_DATE, '#'),
+				IFNULL(CLIENT_BP_NUMBER, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_ON, '#'),
+				IFNULL(PAYLOAD_CDC_IND, '#'),
+				IFNULL(PAYLOAD_NUMBER, '#'),
+				IFNULL(PAYLOAD_RECORD_NUMBER, '#'),
+				IFNULL(PAYLOAD_SUBTYPE, '#'),
+				IFNULL(STABLE_FIELD_DELTA_IND, '#'),
+				IFNULL(UPDATED_BY, '#'),
+				IFNULL(UPDATED_ON, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_batch.stg_client_advisor_relationship
+)
+WHERE vr.table_name = 'stg_client_advisor_relationship';
+
+-- >stg_consultant_portal
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'stg_consultant_portal' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_batch.stg_consultant_portal;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(BATCH_FILE_ITEM_ID, '#'),
+				IFNULL(BATCH_FILE_UPLOAD_ID, '#'),
+				IFNULL(EMAIL_ID, '#'),
+				IFNULL(FIELD_PERSON_ID, '#'),
+				IFNULL(LAN_ID, '#'),
+				IFNULL(AREA_NAME, '#'),
+				IFNULL(AREA_NUMBER, '#'),
+				IFNULL(ASSISTANT_BP_NUMBER, '#'),
+				IFNULL(ASSISTANT_NUMBER, '#'),
+				IFNULL(BATCH_DATE, '#'),
+				IFNULL(CERTIFIED_FINANCIAL_PLANNER, '#'),
+				IFNULL(CORRESPONDENCE_LANGUAGE, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_ON, '#'),
+				IFNULL(CSLT_ACHIEVEMENT_LEVEL, '#'),
+				IFNULL(CSLT_BP_NUMBER, '#'),
+				IFNULL(CSLT_NUMBER, '#'),
+				IFNULL(DD_IND, '#'),
+				IFNULL(DEALERSHIP_CODE, '#'),
+				IFNULL(DEALERSHIP_CODE_DESC_EN, '#'),
+				IFNULL(DEALERSHIP_CODE_DESC_FR, '#'),
+				IFNULL(DIVISION_OFFICE_NAME, '#'),
+				IFNULL(DIVISION_OFFICE_NUMBER, '#'),
+				IFNULL(FIRST_NAME, '#'),
+				IFNULL(FULL_NAME, '#'),
+				IFNULL(FUND_SERVE_DEALERSHIP_CODE, '#'),
+				IFNULL(LAST_NAME, '#'),
+				IFNULL(MANAGED_BY_CSLT_NETWORK_IND, '#'),
+				IFNULL(MANAGER_NAME, '#'),
+				IFNULL(PAYLOAD_CDC_IND, '#'),
+				IFNULL(PAYLOAD_NUMBER, '#'),
+				IFNULL(PAYLOAD_RECORD_NUMBER, '#'),
+				IFNULL(PAYLOAD_SUBTYPE, '#'),
+				IFNULL(PRIVATE_WEALTH_MGMT_IND, '#'),
+				IFNULL(RD_IND, '#'),
+				IFNULL(REGION_OFFICE_NAME, '#'),
+				IFNULL(REGION_OFFICE_NUMBER, '#'),
+				IFNULL(ROLE_DESC, '#'),
+				IFNULL(STABLE_FIELD_DELTA_IND, '#'),
+				IFNULL(STATUS, '#'),
+				IFNULL(TERMINATION_DATE, '#'),
+				IFNULL(UPDATED_BY, '#'),
+				IFNULL(UPDATED_ON, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_batch.stg_consultant_portal
+)
+WHERE vr.table_name = 'stg_consultant_portal';
+
+-- >stg_org_unit
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'stg_org_unit' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_batch.stg_org_unit;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(BATCH_FILE_ITEM_ID, '#'),
+				IFNULL(BATCH_FILE_UPLOAD_ID, '#'),
+				IFNULL(ORG_UNIT_AREA_ID, '#'),
+				IFNULL(ORG_UNIT_ID, '#'),
+				IFNULL(ORG_UNIT_LOCATION_ID, '#'),
+				IFNULL(BATCH_DATE, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_ON, '#'),
+				IFNULL(ORG_UNIT_ABBREVIATED_FRENCH_NAME, '#'),
+				IFNULL(ORG_UNIT_ABBREVIATED_NAME, '#'),
+				IFNULL(ORG_UNIT_CLOSE_DATE, '#'),
+				IFNULL(ORG_UNIT_CLOSED_INDICATOR, '#'),
+				IFNULL(ORG_UNIT_FRENCH_NAME, '#'),
+				IFNULL(ORG_UNIT_NAME, '#'),
+				IFNULL(ORG_UNIT_OFFICE_NUMBER, '#'),
+				IFNULL(ORG_UNIT_OPEN_DATE, '#'),
+				IFNULL(ORG_UNIT_PARENT_NUMBER, '#'),
+				IFNULL(ORG_UNIT_PERSON_IN_CHARGE, '#'),
+				IFNULL(ORG_UNIT_SPECIAL_INDICATOR, '#'),
+				IFNULL(ORG_UNIT_SUPERVISOR_FIRST_NAME, '#'),
+				IFNULL(ORG_UNIT_SUPERVISOR_LAST_NAME, '#'),
+				IFNULL(ORG_UNIT_SUPERVISOR_TITLE, '#'),
+				IFNULL(ORG_UNIT_TYPE_CODE, '#'),
+				IFNULL(ORG_UNIT_TYPE_DESCRIPTION, '#'),
+				IFNULL(ORG_UNIT_TYPE_FRENCH_DESCRIPTION, '#'),
+				IFNULL(PAYLOAD_CDC_IND, '#'),
+				IFNULL(PAYLOAD_NUMBER, '#'),
+				IFNULL(PAYLOAD_RECORD_NUMBER, '#'),
+				IFNULL(PAYLOAD_SUBTYPE, '#'),
+				IFNULL(UPDATED_BY, '#'),
+				IFNULL(UPDATED_ON, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_batch.stg_org_unit
+)
+WHERE vr.table_name = 'stg_org_unit';
+
+-- >stg_security_master
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'stg_security_master' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_batch.stg_security_master;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(BATCH_FILE_ITEM_ID, '#'),
+				IFNULL(BATCH_FILE_UPLOAD_ID, '#'),
+				IFNULL(BOOK_OF_RECORD_ID, '#'),
+				IFNULL(ASSET_TYPE, '#'),
+				IFNULL(BATCH_DATE, '#'),
+				IFNULL(BUY_ELIGIBLE_1, '#'),
+				IFNULL(BUY_ELIGIBLE_2, '#'),
+				IFNULL(BUY_ELIGIBLE_3, '#'),
+				IFNULL(CLOSING_PRICE, '#'),
+				IFNULL(CLOSING_PRICE_DATE, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_ON, '#'),
+				IFNULL(FEE_BASED_ACCOUNT_ELIGIBLE, '#'),
+				IFNULL(INVESTMENT_BASE_CURRENCY, '#'),
+				IFNULL(INVESTMENT_CODE, '#'),
+				IFNULL(INVESTMENT_LONG_DESCRIPTION_EN, '#'),
+				IFNULL(INVESTMENT_LONG_DESCRIPTION_FR, '#'),
+				IFNULL(INVESTMENT_SBI_ELIGIBLE, '#'),
+				IFNULL(INVESTMENT_SHORT_DESCRIPTION_E, '#'),
+				IFNULL(INVESTMENT_SHORT_DESCRIPTION_F, '#'),
+				IFNULL(ISIN, '#'),
+				IFNULL(MATURITY_DATE, '#'),
+				IFNULL(MIN_INITIAL_BUYOUT_AMOUNT, '#'),
+				IFNULL(PAC_ELIGIBLE, '#'),
+				IFNULL(PAYLOAD_CDC_IND, '#'),
+				IFNULL(PAYLOAD_NUMBER, '#'),
+				IFNULL(PAYLOAD_RECORD_NUMBER, '#'),
+				IFNULL(PAYLOAD_SUBTYPE, '#'),
+				IFNULL(SR_CODE_1, '#'),
+				IFNULL(SR_CODE_2, '#'),
+				IFNULL(STATUS, '#'),
+				IFNULL(SYMBOL, '#'),
+				IFNULL(TRANSFER_IN_OR_HOLD_ELIGIBLE_1, '#'),
+				IFNULL(TRANSFER_IN_OR_HOLD_ELIGIBLE_2, '#'),
+				IFNULL(TRANSFER_IN_OR_HOLD_ELIGIBLE_3, '#'),
+				IFNULL(UPDATED_BY, '#'),
+				IFNULL(UPDATED_ON, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_batch.stg_security_master
+)
+WHERE vr.table_name = 'stg_security_master';
+
+-- >stg_team_sharing_portal
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'stg_team_sharing_portal' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_batch.stg_team_sharing_portal;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(BATCH_FILE_ITEM_ID, '#'),
+				IFNULL(BATCH_FILE_UPLOAD_ID, '#'),
+				IFNULL(MEMBER_LAN_ID, '#'),
+				IFNULL(OWNER_LAN_ID, '#'),
+				IFNULL(BATCH_DATE, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_ON, '#'),
+				IFNULL(PAYLOAD_CDC_IND, '#'),
+				IFNULL(PAYLOAD_NUMBER, '#'),
+				IFNULL(PAYLOAD_RECORD_NUMBER, '#'),
+				IFNULL(PAYLOAD_SUBTYPE, '#'),
+				IFNULL(STABLE_FIELD_DELTA_IND, '#'),
+				IFNULL(TEAM_MEMBER_RELATIONSHIP_TYPE_CD, '#'),
+				IFNULL(TEAM_MEMBER_RELATIONSHIP_TYPE_DESC_EN, '#'),
+				IFNULL(TEAM_MEMBER_RELATIONSHIP_TYPE_DESC_FR, '#'),
+				IFNULL(UPDATED_BY, '#'),
+				IFNULL(UPDATED_ON, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_batch.stg_team_sharing_portal
+)
+WHERE vr.table_name = 'stg_team_sharing_portal';
+
+-- >batch_job_execution_params
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'batch_job_execution_params' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_batch.batch_job_execution_params;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(IDENTIFYING, '#'),
+				IFNULL(IDENTIFYING, '#'),
+				IFNULL(JOB_EXECUTION_ID, '#'),
+				IFNULL(JOB_EXECUTION_ID, '#'),
+				IFNULL(my_row_id, '#'),
+				IFNULL(DATE_VAL, '#'),
+				IFNULL(DOUBLE_VAL, '#'),
+				IFNULL(KEY_NAME, '#'),
+				IFNULL(LONG_VAL, '#'),
+				IFNULL(PARAMETER_NAME, '#'),
+				IFNULL(PARAMETER_TYPE, '#'),
+				IFNULL(PARAMETER_VALUE, '#'),
+				IFNULL(STRING_VAL, '#'),
+				IFNULL(TYPE_CD, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_batch.batch_job_execution_params
+)
+WHERE vr.table_name = 'batch_job_execution_params';
+
+-- >batch_step_execution
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'batch_step_execution' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_batch.batch_step_execution;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(JOB_EXECUTION_ID, '#'),
+				IFNULL(JOB_EXECUTION_ID, '#'),
+				IFNULL(STEP_EXECUTION_ID, '#'),
+				IFNULL(STEP_EXECUTION_ID, '#'),
+				IFNULL(COMMIT_COUNT, '#'),
+				IFNULL(COMMIT_COUNT, '#'),
+				IFNULL(CREATE_TIME, '#'),
+				IFNULL(END_TIME, '#'),
+				IFNULL(END_TIME, '#'),
+				IFNULL(EXIT_CODE, '#'),
+				IFNULL(EXIT_CODE, '#'),
+				IFNULL(EXIT_MESSAGE, '#'),
+				IFNULL(EXIT_MESSAGE, '#'),
+				IFNULL(FILTER_COUNT, '#'),
+				IFNULL(FILTER_COUNT, '#'),
+				IFNULL(LAST_UPDATED, '#'),
+				IFNULL(LAST_UPDATED, '#'),
+				IFNULL(PROCESS_SKIP_COUNT, '#'),
+				IFNULL(PROCESS_SKIP_COUNT, '#'),
+				IFNULL(READ_COUNT, '#'),
+				IFNULL(READ_COUNT, '#'),
+				IFNULL(READ_SKIP_COUNT, '#'),
+				IFNULL(READ_SKIP_COUNT, '#'),
+				IFNULL(ROLLBACK_COUNT, '#'),
+				IFNULL(ROLLBACK_COUNT, '#'),
+				IFNULL(START_TIME, '#'),
+				IFNULL(START_TIME, '#'),
+				IFNULL(STATUS, '#'),
+				IFNULL(STATUS, '#'),
+				IFNULL(STEP_NAME, '#'),
+				IFNULL(STEP_NAME, '#'),
+				IFNULL(VERSION, '#'),
+				IFNULL(VERSION, '#'),
+				IFNULL(WRITE_COUNT, '#'),
+				IFNULL(WRITE_COUNT, '#'),
+				IFNULL(WRITE_SKIP_COUNT, '#'),
+				IFNULL(WRITE_SKIP_COUNT, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_batch.batch_step_execution
+)
+WHERE vr.table_name = 'batch_step_execution';
+
+-- >stg_consultant_license_info
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'stg_consultant_license_info' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_batch.stg_consultant_license_info;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(CORRELATION_ID, '#'),
+				IFNULL(FILE_UPLOAD_ID, '#'),
+				IFNULL(JOB_INSTANCE_ID, '#'),
+				IFNULL(REF_IMPL_FILE_IDENTIFIER, '#'),
+				IFNULL(CREATED_BY, '#'),
+				IFNULL(CREATED_ON, '#'),
+				IFNULL(ERROR_REASON, '#'),
+				IFNULL(FILE_CHECKSUM, '#'),
+				IFNULL(FILE_FORMAT, '#'),
+				IFNULL(FILE_HEADER, '#'),
+				IFNULL(FILE_NAME, '#'),
+				IFNULL(FILE_SUBTYPE, '#'),
+				IFNULL(FILE_TYPE, '#'),
+				IFNULL(PROCESS_STATUS, '#'),
+				IFNULL(UPDATED_BY, '#'),
+				IFNULL(UPDATED_ON, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_batch.stg_consultant_license_info
+)
+WHERE vr.table_name = 'stg_consultant_license_info';
+
+select * from validation_results;

@@ -1,0 +1,268 @@
+DROP TEMPORARY TABLE IF EXISTS validation_results;
+CREATE TEMPORARY TABLE validation_results (
+    table_name        VARCHAR(255),
+    row_count         BIGINT,
+    checksum		  BIGINT,
+    chk_type		  VARCHAR(255),
+    chk_cols		  VARCHAR(255)
+);
+
+-- prodstg_org
+-- >client_advisor_relationship
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'client_advisor_relationship' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_org.client_advisor_relationship;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(CLIENT_BP_NUMBER, '#'),
+                IFNULL(CLIENT_SOURCE_ID, '#'),
+                IFNULL(CLIENT_SOURCE_ID_TYPE, '#'),
+                IFNULL(CLIENT_CONSULTANT_ID, '#'),
+                IFNULL(CLIENT_FAMILY_GROUP_ID, '#'),
+                IFNULL(BATCH_DATE, '#'),
+                IFNULL(PAYLOAD_NUMBER, '#'),
+                IFNULL(PAYLOAD_RECORD_NUMBER, '#'),
+                IFNULL(ROW_CREATE_TS, '#'),
+                IFNULL(ROW_CREATE_USERID, '#'),
+                IFNULL(ROW_DELETE_TS, '#'),
+                IFNULL(ROW_LAST_UPDATE_TS, '#'),
+                IFNULL(ROW_LAST_UPDATE_USERID, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_org.client_advisor_relationship
+)
+WHERE vr.table_name = 'client_advisor_relationship';
+
+-- >consultant_portal
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'consultant_portal' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_org.consultant_portal;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(CSLT_BP_NUMBER, '#'),
+                IFNULL(CSLT_NUMBER, '#'),
+                IFNULL(FIELD_PERSON_ID, '#'),
+                IFNULL(LAN_ID, '#'),
+                IFNULL(ADVISOR_EMAIL, '#'),
+                IFNULL(FIRST_NAME, '#'),
+                IFNULL(LAST_NAME, '#'),
+                IFNULL(FULL_NAME, '#'),
+                IFNULL(ROLE_DESC, '#'),
+                IFNULL(STATUS, '#'),
+                IFNULL(AREA_NUMBER, '#'),
+                IFNULL(AREA_NAME, '#'),
+                IFNULL(REGION_OFFICE_NUMBER, '#'),
+                IFNULL(REGION_OFFICE_NAME, '#'),
+                IFNULL(DIVISION_OFFICE_NUMBER, '#'),
+                IFNULL(DIVISION_OFFICE_NAME, '#'),
+                IFNULL(DEALERSHIP_CODE, '#'),
+                IFNULL(ASSISTANT_BP_NUMBER, '#'),
+                IFNULL(ASSISTANT_NUMBER, '#'),
+                IFNULL(MANAGER_NAME, '#'),
+                IFNULL(CERTIFIED_FINANCIAL_PLANNER, '#'),
+                IFNULL(CSLT_ACHIEVEMENT_LEVEL, '#'),
+                IFNULL(CORRESPONDENCE_LANGUAGE, '#'),
+                IFNULL(DD_IND, '#'),
+                IFNULL(RD_IND, '#'),
+                IFNULL(PRIVATE_WEALTH_MGMT_IND, '#'),
+                IFNULL(MANAGED_BY_CSLT_NETWORK_IND, '#'),
+                IFNULL(BATCH_DATE, '#'),
+                IFNULL(PAYLOAD_NUMBER, '#'),
+                IFNULL(PAYLOAD_RECORD_NUMBER, '#'),
+                IFNULL(ROW_CREATE_TS, '#'),
+                IFNULL(ROW_CREATE_USERID, '#'),
+                IFNULL(ROW_DELETE_TS, '#'),
+                IFNULL(ROW_LAST_UPDATE_TS, '#'),
+                IFNULL(ROW_LAST_UPDATE_USERID, '#'),
+                IFNULL(TERMINATION_DATE, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_org.consultant_portal
+)
+WHERE vr.table_name = 'consultant_portal';
+
+-- >area
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'area' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_org.area;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(AREA_ID, '#'),
+                IFNULL(AREA_NAME, '#'),
+                IFNULL(AREA_NAME_ABBREVIATED, '#'),
+                IFNULL(AREA_FRENCH_NAME, '#'),
+                IFNULL(AREA_FRENCH_NAME_ABBREVIATED, '#'),
+                IFNULL(AREA_VP_FIRST_NAME, '#'),
+                IFNULL(AREA_VP_LAST_NAME, '#'),
+                IFNULL(BATCH_DATE, '#'),
+                IFNULL(PAYLOAD_NUMBER, '#'),
+                IFNULL(PAYLOAD_RECORD_NUMBER, '#'),
+                IFNULL(ROW_CREATE_TS, '#'),
+                IFNULL(ROW_CREATE_USERID, '#'),
+                IFNULL(ROW_DELETE_TS, '#'),
+                IFNULL(ROW_LAST_UPDATE_TS, '#'),
+                IFNULL(ROW_LAST_UPDATE_USERID, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_org.area
+)
+WHERE vr.table_name = 'area';
+
+-- >team_sharing_portal
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'team_sharing_portal' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_org.team_sharing_portal;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(MEMBER_LAN_ID, '#'),
+                IFNULL(OWNER_LAN_ID, '#'),
+                IFNULL(TEAM_MEMBER_RELATIONSHIP_TYPE_CD, '#'),
+                IFNULL(BATCH_DATE, '#'),
+                IFNULL(PAYLOAD_NUMBER, '#'),
+                IFNULL(PAYLOAD_RECORD_NUMBER, '#'),
+                IFNULL(ROW_CREATE_TS, '#'),
+                IFNULL(ROW_CREATE_USERID, '#'),
+                IFNULL(ROW_DELETE_TS, '#'),
+                IFNULL(ROW_LAST_UPDATE_TS, '#'),
+                IFNULL(ROW_LAST_UPDATE_USERID, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_org.team_sharing_portal
+)
+WHERE vr.table_name = 'team_sharing_portal';
+
+-- >org_unit
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'org_unit' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_org.org_unit;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(ORG_UNIT_ID, '#'),
+                IFNULL(ORG_UNIT_AREA_ID, '#'),
+                IFNULL(ORG_UNIT_LOCATION_ID, '#'),
+                IFNULL(ORG_UNIT_NAME, '#'),
+                IFNULL(ORG_UNIT_ABBREVIATED_NAME, '#'),
+                IFNULL(ORG_UNIT_FRENCH_NAME, '#'),
+                IFNULL(ORG_UNIT_ABBREVIATED_FRENCH_NAME, '#'),
+                IFNULL(ORG_UNIT_TYPE_CODE, '#'),
+                IFNULL(ORG_UNIT_TYPE_DESCRIPTION, '#'),
+                IFNULL(ORG_UNIT_TYPE_FRENCH_DESCRIPTION, '#'),
+                IFNULL(ORG_UNIT_OFFICE_NUMBER, '#'),
+                IFNULL(ORG_UNIT_PARENT_NUMBER, '#'),
+                IFNULL(ORG_UNIT_PERSON_IN_CHARGE, '#'),
+                IFNULL(ORG_UNIT_SUPERVISOR_FIRST_NAME, '#'),
+                IFNULL(ORG_UNIT_SUPERVISOR_LAST_NAME, '#'),
+                IFNULL(ORG_UNIT_SUPERVISOR_TITLE, '#'),
+                IFNULL(ORG_UNIT_SPECIAL_INDICATOR, '#'),
+                IFNULL(ORG_UNIT_CLOSED_INDICATOR, '#'),
+                IFNULL(ORG_UNIT_OPEN_DATE, '#'),
+                IFNULL(ORG_UNIT_CLOSE_DATE, '#'),
+                IFNULL(BATCH_DATE, '#'),
+                IFNULL(PAYLOAD_NUMBER, '#'),
+                IFNULL(PAYLOAD_RECORD_NUMBER, '#'),
+                IFNULL(ROW_CREATE_TS, '#'),
+                IFNULL(ROW_CREATE_USERID, '#'),
+                IFNULL(ROW_DELETE_TS, '#'),
+                IFNULL(ROW_LAST_UPDATE_TS, '#'),
+                IFNULL(ROW_LAST_UPDATE_USERID, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_org.org_unit
+)
+WHERE vr.table_name = 'org_unit';
+
+-- >consultant_license_info
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'consultant_license_info' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_org.consultant_license_info;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(LICENSE_RECORD_ID, '#'),
+                IFNULL(FIELD_PERSON_ID, '#'),
+                IFNULL(LICENSE_NUMBER, '#'),
+                IFNULL(LICENSE_TYPE, '#'),
+                IFNULL(LICENSE_TYPE_DESC, '#'),
+                IFNULL(COUNTRY_CODE, '#'),
+                IFNULL(LICENSE_PROVINCE, '#'),
+                IFNULL(LICENSE_PROVINCE_ISO_CODE, '#'),
+                IFNULL(LICENSE_ISSUE_DATE, '#'),
+                IFNULL(LICENSE_EXPIRY_DATE, '#'),
+                IFNULL(ETF_INTERNAL_TRAINING_TYPE_CODE, '#'),
+                IFNULL(ETF_EXTERNAL_TRAINING_TYPE_CODE, '#'),
+                IFNULL(ETF_TRAINING_INT, '#'),
+                IFNULL(ETF_TRAINING_EXT, '#'),
+                IFNULL(BATCH_DATE, '#'),
+                IFNULL(PAYLOAD_NUMBER, '#'),
+                IFNULL(PAYLOAD_RECORD_NUMBER, '#'),
+                IFNULL(ROW_CREATE_TS, '#'),
+                IFNULL(ROW_CREATE_USERID, '#'),
+                IFNULL(ROW_DELETE_TS, '#'),
+                IFNULL(ROW_LAST_UPDATE_TS, '#'),
+                IFNULL(ROW_LAST_UPDATE_USERID, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_org.consultant_license_info
+)
+WHERE vr.table_name = 'consultant_license_info';
+
+select * from validation_results;

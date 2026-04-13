@@ -1,0 +1,64 @@
+DROP TEMPORARY TABLE IF EXISTS validation_results;
+CREATE TEMPORARY TABLE validation_results (
+    table_name        VARCHAR(255),
+    row_count         BIGINT,
+    checksum		  BIGINT,
+    chk_type		  VARCHAR(255),
+    chk_cols		  VARCHAR(255)
+);
+
+-- prodstg_calendar
+-- >bwx_bc_exception_def
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'bwx_bc_exception_def' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_calendar.bwx_bc_exception_def;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(BC_CODE, '#'),
+                IFNULL(EXCEPTION_DEF_CODE, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_calendar.bwx_bc_exception_def
+)
+WHERE vr.table_name = 'bwx_bc_exception_def';
+
+-- >bwx_bc_exception_rule
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'bwx_bc_exception_rule' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_calendar.bwx_bc_exception_rule;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(BC_CODE, '#'),
+                IFNULL(EXCEPTION_DEF_CODE, '#'),
+                IFNULL(BC_DATE_EXPR, '#'),
+                IFNULL(CALENDAR_TYPE_CODE, '#'),
+                IFNULL(CREATED_BY, '#'),
+                IFNULL(CREATED_TS, '#'),
+                IFNULL(DESCRIPTION, '#')
+            )
+        )
+    ) AS checksum
+FROM prodstg_calendar.bwx_bc_exception_rule
+)
+WHERE vr.table_name = 'bwx_bc_exception_rule';
+
+select * from validation_results;

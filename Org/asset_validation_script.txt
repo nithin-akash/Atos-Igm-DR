@@ -1,0 +1,57 @@
+DROP TEMPORARY TABLE IF EXISTS validation_results;
+CREATE TEMPORARY TABLE validation_results (
+    table_name        VARCHAR(255),
+    row_count         BIGINT,
+    checksum		  BIGINT,
+    chk_type		  VARCHAR(255),
+    chk_cols		  VARCHAR(255)
+);
+SET @schema_name = 'prodstg_pe';
+-- prodstg_asset
+-- Asset
+INSERT INTO validation_results (table_name, row_count,chk_type,chk_cols)
+SELECT 
+    'asset' AS table_name,
+    COUNT(*) AS row_count,
+    'full' as chk_type,
+    'all' as chk_cols
+FROM prodstg_asset.asset;
+
+UPDATE validation_results vr
+SET checksum = (
+SELECT 
+    SUM(
+        CRC32(
+            CONCAT_WS('|',
+                IFNULL(INVESTMENT_CODE, 'NULL'),
+                IFNULL(ASSET_TYPE, 'NULL'),
+                IFNULL(BATCH_DATE, 'NULL'),
+                IFNULL(BOOK_OF_RECORD_ID, 'NULL'),
+                IFNULL(CURRENCY, 'NULL'),
+                IFNULL(EXCHANGE, 'NULL'),
+                IFNULL(IIROC_TRANSFER_ELIGIBLE, 'NULL'),
+                IFNULL(ISIN, 'NULL'),
+                IFNULL(ISSUER_CODE, 'NULL'),
+                IFNULL(LONG_DESCRIPTION_EN, 'NULL'),
+                IFNULL(LONG_DESCRIPTION_FR, 'NULL'),
+                IFNULL(MATURITY_DATE, 'NULL'),
+                IFNULL(MFDA_TRANSFER_ELIGIBLE, 'NULL'),
+                IFNULL(PAC_ELIGIBLE, 'NULL'),
+                IFNULL(PAYLOAD_NUMBER, 'NULL'),
+                IFNULL(PAYLOAD_RECORD_NUMBER, 'NULL'),
+                IFNULL(ROW_CREATE_TS, 'NULL'),
+                IFNULL(ROW_CREATE_USERID, 'NULL'),
+                IFNULL(ROW_DELETE_TS, 'NULL'),
+                IFNULL(ROW_LAST_UPDATE_TS, 'NULL'),
+                IFNULL(ROW_LAST_UPDATE_USERID, 'NULL'),
+                IFNULL(SHORT_DESCRIPTION_EN, 'NULL'),
+                IFNULL(SHORT_DESCRIPTION_FR, 'NULL'),
+                IFNULL(STATUS, 'NULL'),
+                IFNULL(SYMBOL, 'NULL')
+            )
+        )
+    ) AS checksum
+FROM prodstg_asset.asset
+)
+WHERE vr.table_name = 'asset';
+select * from validation_results;

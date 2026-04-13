@@ -1,0 +1,5 @@
+Big tables 
+
+if old tables stopped considered only last 2000 rows
+
+if current table last 5000 rows considered
